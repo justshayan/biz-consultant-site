@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victoria Lane — Independent Strategy Consultant</title>
+<meta name="description" content="I work with six founders a year — the ones building companies between $5M and $50M who've stopped trusting the obvious next move.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  background: #FAF7F2;
+  color: #1A1815;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, textarea, select { font: inherit; color: inherit; border: none; outline: none; background: none; }
+
+/* ═══════════════════════════════════════════
+   TYPOGRAPHY HELPERS
+   ═══════════════════════════════════════════ */
+.font-display { font-family: 'Fraunces', serif; }
+.font-body { font-family: 'Inter', sans-serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* ═══════════════════════════════════════════
+   LAYOUT
+   ═══════════════════════════════════════════ */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+@media (min-width: 960px) {
+  .container { padding: 0 48px; }
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL
+   ═══════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 600ms ease-out, transform 600ms ease-out;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-child { transition-delay: 0ms; }
+.reveal-child-1 { transition-delay: 80ms; }
+.reveal-child-2 { transition-delay: 160ms; }
+.reveal-child-3 { transition-delay: 240ms; }
+.reveal-child-4 { transition-delay: 320ms; }
+.reveal-child-5 { transition-delay: 400ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════ */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  transition: background 300ms ease, border-color 300ms ease;
+  border-bottom: 1px solid transparent;
+}
+.nav.scrolled {
+  background: rgba(250, 247, 242, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: #E5DDD0;
+}
+.nav__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+@media (min-width: 960px) {
+  .nav__inner { padding: 0 48px; }
+}
+.nav__wordmark {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #1A1815;
+}
+.nav__links {
+  display: none;
+  gap: 32px;
+}
+@media (min-width: 960px) {
+  .nav__links { display: flex; }
+}
+.nav__link {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #4A4640;
+  position: relative;
+  padding-bottom: 2px;
+}
+.nav__link::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #A87C4F;
+  transition: width 300ms ease;
+}
+.nav__link:hover {
+  color: #1A1815;
+}
+.nav__link:hover::after {
+  width: 100%;
+}
+
+/* Hamburger */
+.nav__hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  z-index: 110;
+}
+@media (min-width: 960px) {
+  .nav__hamburger { display: none; }
+}
+.nav__hamburger span {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: #1A1815;
+  transition: transform 300ms ease, opacity 300ms ease;
+}
+.nav__hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(3.5px, 3.5px);
+}
+.nav__hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.nav__hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(3.5px, -3.5px);
+}
+
+/* Mobile Overlay */
+.nav__overlay {
+  position: fixed;
+  inset: 0;
+  background: #FAF7F2;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+.nav__overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.nav__overlay-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+.nav__overlay-link {
+  font-family: 'Fraunces', serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: #1A1815;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 300ms ease, transform 300ms ease, color 200ms ease;
+}
+.nav__overlay.open .nav__overlay-link {
+  opacity: 1;
+  transform: translateY(0);
+}
+.nav__overlay.open .nav__overlay-link:nth-child(1) { transition-delay: 80ms; }
+.nav__overlay.open .nav__overlay-link:nth-child(2) { transition-delay: 160ms; }
+.nav__overlay.open .nav__overlay-link:nth-child(3) { transition-delay: 240ms; }
+.nav__overlay.open .nav__overlay-link:nth-child(4) { transition-delay: 320ms; }
+.nav__overlay.open .nav__overlay-link:nth-child(5) { transition-delay: 400ms; }
+.nav__overlay-link:hover { color: #A87C4F; }
+.nav__overlay-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav__overlay-close svg {
+  width: 24px;
+  height: 24px;
+}
+.nav__overlay-close svg line {
+  stroke: #1A1815;
+  stroke-width: 1px;
+  transition: transform 300ms ease;
+}
+.nav__overlay-footer {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.nav__overlay-footer p {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: #8B857C;
+  line-height: 1.8;
+}
+
+/* ═══════════════════════════════════════════
+   SECTION SHARED
+   ═══════════════════════════════════════════ */
+.section {
+  padding: 80px 0;
+}
+@media (min-width: 960px) {
+  .section { padding: 120px 0; }
+  .section--tall { padding: 140px 0; }
+}
+.section--secondary {
+  background: #F1ECE3;
+}
+.section--dark {
+  background: #1A1815;
+  color: #FAF7F2;
+}
+.section-border {
+  border-top: 1px solid #E5DDD0;
+}
+.section-border--dark {
+  border-top: 1px solid #4A4640;
+}
+
+/* Eyebrow */
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #8B857C;
+}
+.eyebrow--brass { color: #A87C4F; }
+.eyebrow--light { color: #8B857C; }
+
+/* Section heading */
+.section-heading {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #1A1815;
+}
+.section-heading--light { color: #FAF7F2; }
+
+/* Body copy */
+.body-copy {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.75;
+  color: #1A1815;
+  max-width: 580px;
+}
+
+/* Pull quote */
+.pull-quote {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.3;
+  color: #1A1815;
+  border-left: 2px solid #A87C4F;
+  padding-left: 32px;
+  margin: 48px 0;
+}
+.pull-quote--sm {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  padding-left: 28px;
+  margin: 40px 0;
+}
+
+/* Brass text link */
+.link-brass {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #A87C4F;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+.link-brass::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #A87C4F;
+  transition: height 300ms ease;
+}
+.link-brass:hover::after { height: 2px; }
+.link-brass:hover { color: #6B5430; }
+
+/* Link underline grow */
+.link-underline {
+  position: relative;
+  display: inline;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #A87C4F;
+  transition: width 300ms ease;
+}
+.link-underline:hover::after { width: 100%; }
+
+/* Hairline divider */
+.divider {
+  border: none;
+  border-top: 1px solid #E5DDD0;
+}
+
+/* ═══════════════════════════════════════════
+   HERO (SECTION 1)
+   ═══════════════════════════════════════════ */
+.hero {
+  padding-top: 120px;
+}
+@media (min-width: 960px) {
+  .hero { padding-top: 140px; }
+}
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+@media (min-width: 960px) {
+  .hero__grid {
+    grid-template-columns: 7fr 5fr;
+    gap: 64px;
+  }
+}
+.hero__eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #A87C4F;
+  margin-bottom: 24px;
+}
+.hero__headline {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #1A1815;
+  margin-bottom: 32px;
+}
+.hero__headline em {
+  font-style: italic;
+}
+.hero__subhead {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-weight: 400;
+  color: #4A4640;
+  line-height: 1.6;
+  max-width: 480px;
+  margin-bottom: 48px;
+}
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.hero__portrait-wrap {
+  position: relative;
+}
+@media (min-width: 960px) {
+  .hero__portrait-wrap {
+    margin-top: -40px;
+    margin-right: -40px;
+  }
+}
+.hero__portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: linear-gradient(135deg, #E5DDD0, #C9BFA8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero__portrait span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #8B857C;
+  text-align: center;
+  padding: 20px;
+}
+.hero__portrait-caption {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #8B857C;
+  margin-top: 12px;
+  letter-spacing: 0.08em;
+}
+.hero__stats {
+  margin-top: 80px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+@media (min-width: 640px) {
+  .hero__stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.hero__stat {
+  padding: 24px 0;
+  border-top: 1px solid #E5DDD0;
+}
+.hero__stat:last-child {
+  border-bottom: 1px solid #E5DDD0;
+}
+@media (min-width: 640px) {
+  .hero__stat {
+    border-top: 1px solid #E5DDD0;
+    border-bottom: 1px solid #E5DDD0;
+  }
+  .hero__stat + .hero__stat {
+    border-left: 1px solid #E5DDD0;
+  }
+}
+.hero__stat-number {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: #1A1815;
+  line-height: 1.2;
+}
+.hero__stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #8B857C;
+  margin-top: 4px;
+  letter-spacing: 0.05em;
+}
+
+/* ═══════════════════════════════════════════
+   APPROACH (SECTION 2)
+   ═══════════════════════════════════════════ */
+.approach__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+@media (min-width: 960px) {
+  .approach__grid {
+    grid-template-columns: 5fr 7fr;
+    gap: 80px;
+  }
+}
+.approach__left {
+  position: relative;
+}
+@media (min-width: 960px) {
+  .approach__left {
+    position: sticky;
+    top: 120px;
+    align-self: start;
+  }
+}
+.approach__brass-line {
+  width: 40px;
+  height: 2px;
+  background: #A87C4F;
+  margin-top: 24px;
+}
+.approach__essay {
+  max-width: 580px;
+}
+.drop-cap::first-letter {
+  font-family: 'Fraunces', serif;
+  float: left;
+  font-size: 5rem;
+  line-height: 0.85;
+  color: #A87C4F;
+  margin-right: 8px;
+  margin-top: 4px;
+}
+.approach__notes {
+  margin-top: 48px;
+  max-width: 580px;
+}
+.approach__note {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 16px;
+  padding: 24px 0;
+  border-top: 1px solid #E5DDD0;
+  align-items: start;
+}
+.approach__note:last-child {
+  border-bottom: 1px solid #E5DDD0;
+}
+.approach__note-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: #A87C4F;
+  padding-top: 2px;
+}
+.approach__note-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #4A4640;
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════
+   SERVICES (SECTION 3)
+   ═══════════════════════════════════════════ */
+.services__header {
+  max-width: 960px;
+  margin: 0 auto;
+  margin-bottom: 80px;
+}
+.services__list {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.service-item {
+  border-top: 1px solid #E5DDD0;
+  padding: 60px 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 640px) {
+  .service-item {
+    grid-template-columns: 3fr 9fr;
+    gap: 40px;
+  }
+}
+.service-item:last-child {
+  border-bottom: 1px solid #E5DDD0;
+}
+.service-item__number {
+  font-family: 'Fraunces', serif;
+  font-size: 40px;
+  font-weight: 400;
+  color: #A87C4F;
+  line-height: 1.2;
+}
+@media (min-width: 640px) {
+  .service-item__number { font-size: 64px; }
+}
+.service-item__name {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: #1A1815;
+  margin-bottom: 16px;
+}
+.service-item__tagline {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #4A4640;
+  margin-bottom: 16px;
+}
+.service-item__desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #4A4640;
+  line-height: 1.65;
+  max-width: 540px;
+  margin-bottom: 24px;
+}
+.service-item__format {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 400;
+  color: #8B857C;
+  letter-spacing: 0.04em;
+}
+
+/* ═══════════════════════════════════════════
+   SELECTED WORK (SECTION 4)
+   ═══════════════════════════════════════════ */
+.work__header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+  margin-bottom: 80px;
+}
+@media (min-width: 960px) {
+  .work__header {
+    grid-template-columns: 6fr 6fr;
+    gap: 64px;
+    align-items: center;
+  }
+}
+.work__intro {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #4A4640;
+  line-height: 1.65;
+  max-width: 380px;
+}
+.work__cases {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+.case {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+@media (min-width: 960px) {
+  .case {
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+  }
+}
+.case--reversed .case__image { order: 0; }
+.case--reversed .case__text { order: 1; }
+@media (min-width: 960px) {
+  .case--reversed { direction: rtl; }
+  .case--reversed > * { direction: ltr; }
+  .case--reversed .case__image { order: 1; }
+  .case--reversed .case__text { order: 0; }
+}
+.case__image-wrap { position: relative; }
+.case__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, #E5DDD0, #C9BFA8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+.case__image span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #8B857C;
+}
+.case__image-caption {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #8B857C;
+  margin-top: 12px;
+  letter-spacing: 0.04em;
+}
+.case__tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #A87C4F;
+  margin-bottom: 16px;
+}
+.case__headline {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: #1A1815;
+  margin-bottom: 16px;
+}
+.case__body {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #4A4640;
+  line-height: 1.7;
+  max-width: 460px;
+  margin-bottom: 24px;
+}
+.case__read-more {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #A87C4F;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px;
+  margin-bottom: 32px;
+}
+.case__read-more::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #A87C4F;
+}
+.case__results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 340px;
+}
+.case__result-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #8B857C;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.case__result-value {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: #1A1815;
+}
+
+/* Custom cursor for case study images */
+.case-cursor {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #A87C4F;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.case-cursor span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 500;
+  color: #A87C4F;
+  letter-spacing: 0.05em;
+}
+.case-cursor.visible { opacity: 1; }
+@media (hover: none) {
+  .case-cursor { display: none; }
+}
+
+/* ═══════════════════════════════════════════
+   WRITING (SECTION 5)
+   ═══════════════════════════════════════════ */
+.writing__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+@media (min-width: 960px) {
+  .writing__grid {
+    grid-template-columns: 4fr 8fr;
+    gap: 80px;
+  }
+}
+.writing__left {
+  position: relative;
+}
+@media (min-width: 960px) {
+  .writing__left {
+    position: sticky;
+    top: 120px;
+    align-self: start;
+  }
+}
+.writing__intro {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #4A4640;
+  line-height: 1.65;
+  max-width: 280px;
+  margin-top: 24px;
+}
+.writing__rss {
+  display: inline-block;
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: #A87C4F;
+  position: relative;
+  padding-bottom: 2px;
+}
+.writing__rss::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #A87C4F;
+  transition: width 300ms ease;
+}
+.writing__rss:hover::after { width: 100%; }
+.writing__list {
+  display: flex;
+  flex-direction: column;
+}
+.essay {
+  padding: 40px 0;
+  border-top: 1px solid #E5DDD0;
+}
+.essay:first-child {
+  border-top: 1px solid #E5DDD0;
+}
+.essay:last-child {
+  border-bottom: 1px solid #E5DDD0;
+}
+.essay__meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.essay__date, .essay__read-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #8B857C;
+  letter-spacing: 0.04em;
+}
+.essay__title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: #1A1815;
+  transition: color 200ms ease;
+  margin-bottom: 8px;
+}
+.essay__title:hover { color: #A87C4F; }
+.essay__excerpt {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #4A4640;
+  line-height: 1.55;
+  max-width: 600px;
+}
+
+/* ═══════════════════════════════════════════
+   ABOUT (SECTION 6)
+   ═══════════════════════════════════════════ */
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+@media (min-width: 960px) {
+  .about__grid {
+    grid-template-columns: 5fr 7fr;
+    gap: 80px;
+  }
+}
+.about__portrait {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(160deg, #D4C9B0, #A87C4F);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.about__portrait span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #8B857C;
+  text-align: center;
+  padding: 20px;
+}
+.about__portrait-caption {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #8B857C;
+  margin-top: 12px;
+  letter-spacing: 0.08em;
+}
+.about__credentials {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.about__credentials li {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #8B857C;
+  letter-spacing: 0.04em;
+}
+
+/* ═══════════════════════════════════════════
+   CONTACT (SECTION 7)
+   ═══════════════════════════════════════════ */
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 64px;
+}
+@media (min-width: 960px) {
+  .contact__grid {
+    grid-template-columns: 6fr 6fr;
+    gap: 80px;
+  }
+}
+.contact__heading {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 400;
+  color: #FAF7F2;
+  line-height: 1.05;
+  margin-bottom: 32px;
+}
+.contact__body {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #C9BFA8;
+  max-width: 460px;
+}
+.contact__details {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.contact__detail-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #A87C4F;
+  letter-spacing: 0.08em;
+  margin-bottom: 2px;
+}
+.contact__detail-value {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: #FAF7F2;
+  transition: color 200ms ease;
+}
+a.contact__detail-value:hover { color: #A87C4F; }
+a.contact__detail-value {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px;
+}
+a.contact__detail-value::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #A87C4F;
+  transition: width 300ms ease;
+}
+a.contact__detail-value:hover::after { width: 100%; }
+
+/* Form */
+.contact-form { max-width: 460px; }
+.form-group {
+  margin-bottom: 32px;
+}
+.form-label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #C9BFA8;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.form-label.error { color: #A87C4F; }
+.form-error {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: #A87C4F;
+  margin-top: 4px;
+  display: none;
+}
+.form-label.error + .form-error,
+.form-group.has-error .form-error { display: block; }
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  border-bottom: 1px solid #4A4640;
+  background: transparent;
+  color: #FAF7F2;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  transition: border-color 200ms ease;
+}
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #8B857C;
+}
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  border-bottom-color: #A87C4F;
+}
+.form-select {
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 5l3 3 3-3' stroke='%238B857C' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0 center;
+}
+.form-select option {
+  background: #1A1815;
+  color: #FAF7F2;
+}
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.form-submit {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: #FAF7F2;
+  position: relative;
+  padding-bottom: 4px;
+  cursor: pointer;
+  float: right;
+  background: none;
+  border: none;
+}
+.form-submit::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #A87C4F;
+  transition: width 300ms ease;
+}
+.form-submit:hover { color: #A87C4F; }
+.form-submit:hover::after { width: 100%; }
+
+/* Form success */
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 60px 0;
+}
+.form-success.visible { display: block; }
+.form-success-line {
+  width: 40px;
+  height: 2px;
+  background: #A87C4F;
+  margin: 0 auto 32px;
+}
+.form-success-text {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 24px;
+  color: #FAF7F2;
+  line-height: 1.4;
+}
+.form-wrapper {
+  transition: opacity 300ms ease;
+}
+.form-wrapper.hidden {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+.site-footer {
+  background: #1A1815;
+  padding: 60px 0;
+  border-top: 1px solid #4A4640;
+}
+.footer__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+@media (min-width: 960px) {
+  .footer__inner {
+    padding: 0 48px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+.footer__brand-name {
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #FAF7F2;
+}
+.footer__brand-tagline {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #8B857C;
+  margin-top: 4px;
+}
+.footer__links {
+  display: flex;
+  gap: 24px;
+}
+.footer__link {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #C9BFA8;
+  transition: color 200ms ease;
+  position: relative;
+}
+.footer__link:hover { color: #A87C4F; }
+.footer__copy {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #8B857C;
+  line-height: 1.8;
+  text-align: right;
+}
+@media (max-width: 959px) {
+  .footer__copy { text-align: left; }
+}
+
+/* Premium motion upgrades */
+.hero__portrait,.case__image,.about__portrait{overflow:hidden;position:relative}
+.hero__portrait img,.case__image img,.about__portrait img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.hero__portrait:hover img,.case__image:hover img,.about__portrait:hover img{transform:scale(1.06)}
+.reveal{opacity:0;transform:translateY(45px);filter:blur(10px);transition:opacity .8s ease,transform .8s ease,filter .8s ease}
+.reveal.visible{opacity:1;transform:none;filter:blur(0)}
+.hero__portrait-wrap,.case__image-wrap{transition:transform .5s ease}
+.hero__portrait-wrap:hover,.case__image-wrap:hover{transform:translateY(-10px)}
+.section--secondary{background:radial-gradient(circle at top right,rgba(168,124,79,.15),transparent 35%),#F1ECE3}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAVIGATION ═══════════════════ -->
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#" class="nav__wordmark">Victoria Lane</a>
+    <div class="nav__links">
+      <a href="#approach" class="nav__link">Approach</a>
+      <a href="#services" class="nav__link">Services</a>
+      <a href="#work" class="nav__link">Work</a>
+      <a href="#writing" class="nav__link">Writing</a>
+      <a href="#contact" class="nav__link">Contact</a>
+    </div>
+    <button class="nav__hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile overlay -->
+<div class="nav__overlay" id="navOverlay">
+  <button class="nav__overlay-close" id="overlayClose" aria-label="Close menu">
+    <svg viewBox="0 0 24 24"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
+  </button>
+  <div class="nav__overlay-links">
+    <a href="#approach" class="nav__overlay-link">Approach</a>
+    <a href="#services" class="nav__overlay-link">Services</a>
+    <a href="#work" class="nav__overlay-link">Work</a>
+    <a href="#writing" class="nav__overlay-link">Writing</a>
+    <a href="#contact" class="nav__overlay-link">Contact</a>
+  </div>
+  <div class="nav__overlay-footer">
+    <p>victoria@victorialane.co</p>
+    <p>New York / Lisbon</p>
+  </div>
+</div>
+
+<!-- Custom cursor for case studies -->
+<div class="case-cursor" id="caseCursor"><span>READ</span></div>
+
+<main>
+
+<!-- ═══════════════════ SECTION 1: HERO ═══════════════════ -->
+<section class="hero section" id="hero">
+  <div class="container">
+    <div class="hero__grid">
+      <div>
+        <p class="hero__eyebrow reveal">01 — Independent Strategy Consultant</p>
+        <h1 class="hero__headline reveal reveal-child-1">Strategy is the work that happens <em>before</em> the spreadsheet.</h1>
+        <p class="hero__subhead reveal reveal-child-2">I work with six founders a year — the ones building companies between $5M and $50M who've stopped trusting the obvious next move. Most strategy consultants sell frameworks. I sell the uncomfortable conversation that comes first.</p>
+        <div class="hero__links reveal reveal-child-3">
+          <a href="#approach" class="link-brass">Read the approach →</a>
+          <a href="#contact" class="link-brass">Book a 30-minute call →</a>
+        </div>
+      </div>
+      <div class="hero__portrait-wrap reveal reveal-child-2">
+        <div class="hero__portrait">
+          <img src="https://i.pinimg.com/736x/31/d5/34/31d534d0f3672f32626855f8feed9e47.jpg" alt="Consultant portrait">
+        </div>
+        <p class="hero__portrait-caption">VICTORIA LANE / NEW YORK / 2025</p>
+      </div>
+    </div>
+    <div class="hero__stats reveal">
+      <div class="hero__stat">
+        <p class="hero__stat-number"><span data-count="12">0</span> years</p>
+        <p class="hero__stat-label">independent practice</p>
+      </div>
+      <div class="hero__stat">
+        <p class="hero__stat-number"><span data-count="47">0</span> founders</p>
+        <p class="hero__stat-label">advised since 2013</p>
+      </div>
+      <div class="hero__stat">
+        <p class="hero__stat-number">$<span data-count="2.4">0</span>B</p>
+        <p class="hero__stat-label">in aggregate client revenue</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION 2: APPROACH ═══════════════════ -->
+<section class="section section--secondary section--tall section-border" id="approach">
+  <div class="container">
+    <div class="approach__grid">
+      <div class="approach__left">
+        <p class="eyebrow eyebrow--brass reveal">02 — Approach</p>
+        <h2 class="section-heading reveal reveal-child-1">I don't have a framework. I have a way of thinking.</h2>
+        <div class="approach__brass-line reveal reveal-child-2"></div>
+      </div>
+      <div class="approach__right">
+        <div class="approach__essay reveal">
+          <p class="body-copy drop-cap">Most consultants arrive with a methodology. I arrive with questions. The first hour of working together is usually the hardest — because I'm not interested in your five-year plan, I'm interested in the assumption underneath it that nobody has questioned in three years.</p>
+          <p class="body-copy" style="margin-top: 20px;">The founders I work with aren't missing information. They're drowning in it. What they're missing is someone willing to say the thing the team has been circling around for six months. That's the job. Not slide decks. Not frameworks with someone's name on them. Just clear thinking, delivered honestly, in service of a company that outlasts the founder.</p>
+          <blockquote class="pull-quote reveal reveal-child-2">The strategy isn't the deck. The strategy is the decision you make when the deck is closed and the room is empty.</blockquote>
+          <p class="body-copy">I take six clients a year because that's how many I can think hard about. The seventh would get a worse version of me, and a worse version of me isn't worth what you're paying.</p>
+        </div>
+        <div class="approach__notes reveal">
+          <div class="approach__note">
+            <span class="approach__note-number">01.</span>
+            <p class="approach__note-text">We start with a 90-minute working session — not a sales call.</p>
+          </div>
+          <div class="approach__note">
+            <span class="approach__note-number">02.</span>
+            <p class="approach__note-text">Engagements run 6–12 months. No retainers, no extensions, no scope creep.</p>
+          </div>
+          <div class="approach__note">
+            <span class="approach__note-number">03.</span>
+            <p class="approach__note-text">I write everything down. You keep the thinking, not just the recommendations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION 3: SERVICES ═══════════════════ -->
+<section class="section section--tall section-border" id="services">
+  <div class="container">
+    <div class="services__header">
+      <p class="eyebrow reveal">03 — What I Do</p>
+      <h2 class="section-heading reveal reveal-child-1">Three engagements. Each one designed for a specific moment.</h2>
+    </div>
+    <div class="services__list">
+      <div class="service-item reveal">
+        <div class="service-item__number">01</div>
+        <div>
+          <h3 class="service-item__name">The Clarity Session</h3>
+          <p class="service-item__tagline">For founders who've lost the thread.</p>
+          <p class="service-item__desc">A single 90-minute working session. We sit with one decision you've been avoiding — pricing, hiring, a market shift, a co-founder conversation — and we leave with a clear answer by the end of the call. No follow-up, no deck, no retainer. Just one decision, made well.</p>
+          <p class="service-item__format">90 MINUTES / ONE SESSION / FOUNDERS AT ANY STAGE</p>
+        </div>
+      </div>
+      <div class="service-item reveal">
+        <div class="service-item__number">02</div>
+        <div>
+          <h3 class="service-item__name">The Strategy Quarter</h3>
+          <p class="service-item__tagline">For companies between $5M and $20M hitting a wall.</p>
+          <p class="service-item__desc">A three-month engagement focused on one question: what does the next 18 months actually require? We work weekly — sessions, async thinking, written memos. You get a strategy memo at the end, but the value is in the conversations that produce it. Limited to four clients per quarter.</p>
+          <p class="service-item__format">3 MONTHS / WEEKLY SESSIONS / $5M–$20M REVENUE</p>
+        </div>
+      </div>
+      <div class="service-item reveal">
+        <div class="service-item__number">03</div>
+        <div>
+          <h3 class="service-item__name">The Founder's Year</h3>
+          <p class="service-item__tagline">For the long game.</p>
+          <p class="service-item__desc">A 12-month partnership for founders building something meant to last decades. Monthly deep sessions, quarterly offsites, on-call thinking between. I take two of these per year. The waitlist is currently 14 months long.</p>
+          <p class="service-item__format">12 MONTHS / MONTHLY + QUARTERLY / INVITATION ONLY</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION 4: SELECTED WORK ═══════════════════ -->
+<section class="section section--secondary section--tall section-border" id="work">
+  <div class="container">
+    <div class="work__header">
+      <div>
+        <p class="eyebrow reveal">04 — Selected Work</p>
+        <h2 class="section-heading reveal reveal-child-1">Three companies. Three moments.</h2>
+      </div>
+      <p class="work__intro reveal reveal-child-2">Names are removed. The decisions are real. These are engagements from the last 18 months where the work changed the trajectory of the company — not because of a framework, but because of a question.</p>
+    </div>
+    <div class="work__cases">
+
+      <!-- Case 1 -->
+      <article class="case reveal">
+        <div class="case__image-wrap">
+          <div class="case__image" data-case-cursor>
+            <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1200" alt="Case study image">
+          </div>
+          <p class="case__image-caption">B2B SAAS / 2024</p>
+        </div>
+        <div class="case__text">
+          <p class="case__tag">B2B SAAS / 2024</p>
+          <h3 class="case__headline">The decision to walk away from a $4M contract.</h3>
+          <p class="case__body">A Series B SaaS company was offered a multi-year enterprise contract that would have added 40% to ARR — and locked them into a segment they'd been trying to leave for two years. The board wanted to sign. The founder was uncertain. Six weeks later, they walked away. Here's how we got there.</p>
+          <a href="#" class="case__read-more">Read the case →</a>
+          <div class="case__results">
+            <div>
+              <p class="case__result-label">ARR 18 months later</p>
+              <p class="case__result-value">+$11.2M</p>
+            </div>
+            <div>
+              <p class="case__result-label">Decision time</p>
+              <p class="case__result-value">6 weeks</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Case 2 (reversed) -->
+      <article class="case case--reversed reveal">
+        <div class="case__image-wrap">
+          <div class="case__image" data-case-cursor>
+            <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1200" alt="Case study image">
+          </div>
+          <p class="case__image-caption">CONSUMER GOODS / 2023</p>
+        </div>
+        <div class="case__text">
+          <p class="case__tag">CONSUMER GOODS / 2023</p>
+          <h3 class="case__headline">Rebuilding the org chart before the next raise.</h3>
+          <p class="case__body">A consumer brand had grown from $8M to $22M in two years on the back of one product line. The org chart hadn't changed. The COO was doing three jobs. The head of product reported to the head of marketing. We spent four months restructuring leadership before their Series C — and the round closed 40% oversubscribed.</p>
+          <a href="#" class="case__read-more">Read the case →</a>
+          <div class="case__results">
+            <div>
+              <p class="case__result-label">Series C closed</p>
+              <p class="case__result-value">$32M</p>
+            </div>
+            <div>
+              <p class="case__result-label">Engagement length</p>
+              <p class="case__result-value">4 months</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Case 3 -->
+      <article class="case reveal">
+        <div class="case__image-wrap">
+          <div class="case__image" data-case-cursor>
+            <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200" alt="Case study image">
+          </div>
+          <p class="case__image-caption">PROFESSIONAL SERVICES / 2024</p>
+        </div>
+        <div class="case__text">
+          <p class="case__tag">PROFESSIONAL SERVICES / 2024</p>
+          <h3 class="case__headline">Closing the flagship office to save the company.</h3>
+          <p class="case__body">A professional services firm was spending 60% of its margin maintaining a downtown office that hadn't produced a new client lead in 18 months. The office was the brand. The office was also the problem. Ninety days later, they were fully remote — and 18 points more profitable.</p>
+          <a href="#" class="case__read-more">Read the case →</a>
+          <div class="case__results">
+            <div>
+              <p class="case__result-label">Margin improvement</p>
+              <p class="case__result-value">+18 points</p>
+            </div>
+            <div>
+              <p class="case__result-label">Restructure time</p>
+              <p class="case__result-value">90 days</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION 5: WRITING ═══════════════════ -->
+<section class="section section--tall section-border" id="writing">
+  <div class="container">
+    <div class="writing__grid">
+      <div class="writing__left">
+        <p class="eyebrow reveal">05 — Writing</p>
+        <h2 class="section-heading reveal reveal-child-1">Notes from the work.</h2>
+        <p class="writing__intro reveal reveal-child-2">Short essays, published irregularly. No newsletter funnel. No lead magnet. If you want to know how I think before paying for a call, this is where I do it.</p>
+        <a href="#" class="writing__rss reveal reveal-child-3">Subscribe via RSS →</a>
+      </div>
+      <div class="writing__right">
+        <div class="writing__list">
+
+          <article class="essay reveal">
+            <div class="essay__meta">
+              <span class="essay__date">NOV 12, 2024</span>
+              <span class="essay__read-time">6 MIN</span>
+            </div>
+            <h3 class="essay__title">The false economy of the cheap hire.</h3>
+            <p class="essay__excerpt">The junior hire who costs $60K and the senior hire who costs $140K are not the same decision. The first one costs you six months you'll never get back.</p>
+          </article>
+
+          <article class="essay reveal reveal-child-1">
+            <div class="essay__meta">
+              <span class="essay__date">OCT 03, 2024</span>
+              <span class="essay__read-time">9 MIN</span>
+            </div>
+            <h3 class="essay__title">What 'product-market fit' actually means at $20M ARR.</h3>
+            <p class="essay__excerpt">The fit you found at $2M is not the fit you need at $20M. The market shifted. The product shifted. The customer you started with may now be the wrong customer.</p>
+          </article>
+
+          <article class="essay reveal reveal-child-2">
+            <div class="essay__meta">
+              <span class="essay__date">AUG 21, 2024</span>
+              <span class="essay__read-time">4 MIN</span>
+            </div>
+            <h3 class="essay__title">Why I stopped doing strategy offsites.</h3>
+            <p class="essay__excerpt">I used to run two-day offsites for leadership teams. I stopped. Here's what I learned about why most of them fail to produce decisions.</p>
+          </article>
+
+          <article class="essay reveal reveal-child-3">
+            <div class="essay__meta">
+              <span class="essay__date">JUL 04, 2024</span>
+              <span class="essay__read-time">11 MIN</span>
+            </div>
+            <h3 class="essay__title">The founder's job at every stage (and why most founders skip stage three).</h3>
+            <p class="essay__excerpt">There are four stages of founder work. Most founders get stuck between stage two and stage three because stage three requires them to stop being the smartest person in the room.</p>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION 6: ABOUT ═══════════════════ -->
+<section class="section section--secondary section--tall section-border" id="about">
+  <div class="container">
+    <div class="about__grid">
+      <div class="reveal">
+        <div class="about__portrait">
+          <img src="https://i.pinimg.com/1200x/9f/34/af/9f34afdfc8618e951b54a803d96f345b.jpg" alt="Professional portrait">
+        </div>
+        <p class="about__portrait-caption">VICTORIA LANE / IN HER STUDIO / 2024</p>
+        <ul class="about__credentials">
+          <li>FORMER PARTNER / MCKINSEY & CO (2008–2013)</li>
+          <li>MBA / STANFORD GSB</li>
+          <li>ADVISOR / Y COMBINATOR</li>
+          <li>BASED / NEW YORK + LISBON</li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow reveal">06 — About</p>
+        <h2 class="section-heading reveal reveal-child-1">Twelve years of saying the thing nobody else would.</h2>
+        <div class="body-copy reveal reveal-child-2" style="margin-top: 32px;">
+          <p>I spent five years at McKinsey learning how to think in structures. I've spent the last twelve years unlearning most of it.</p>
+          <p style="margin-top: 20px;">What stayed: the discipline of writing things down. The habit of asking the second question. The belief that strategy is a craft, not a deliverable.</p>
+          <p style="margin-top: 20px;">What left: the slide template. The billable hour. The idea that the consultant is supposed to be the smartest person in the room.</p>
+          <p style="margin-top: 20px;">I work for myself now. I take the clients I want. I write what I think. I charge enough that the conversation is serious. I don't scale. That's the point.</p>
+        </div>
+        <blockquote class="pull-quote pull-quote--sm reveal reveal-child-3">If your consultant has a framework with their name on it, find a different consultant.</blockquote>
+        <a href="#" class="link-brass reveal reveal-child-4" style="margin-top: 40px; display: inline-block;">Read the full bio →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION 7: CONTACT ═══════════════════ -->
+<section class="section section--dark section--tall" id="contact">
+  <div class="container">
+    <div class="contact__grid">
+      <div>
+        <p class="eyebrow eyebrow--brass reveal">07 — Contact</p>
+        <h2 class="contact__heading reveal reveal-child-1">Six clients a year. Two slots open for Q2.</h2>
+        <p class="contact__body reveal reveal-child-2">I'm currently taking on two new engagements for Q2 2025. If you're a founder between $5M and $50M revenue and you've been circling a decision for more than three months, we should talk.</p>
+        <p class="contact__body reveal reveal-child-3" style="margin-top: 16px;">The first call is 30 minutes. It's not a sales call — it's a working session. If we're a fit, we'll know by the end. If we're not, you'll leave with one useful question you weren't asking before.</p>
+        <div class="contact__details reveal reveal-child-4">
+          <div>
+            <p class="contact__detail-label">EMAIL</p>
+            <a href="mailto:victoria@victorialane.co" class="contact__detail-value">victoria@victorialane.co</a>
+          </div>
+          <div style="margin-top: 16px;">
+            <p class="contact__detail-label">BASED</p>
+            <p class="contact__detail-value">New York &middot; Lisbon</p>
+          </div>
+          <div style="margin-top: 16px;">
+            <p class="contact__detail-label">RESPONSE</p>
+            <p class="contact__detail-value">Within 48 hours</p>
+          </div>
+          <div style="margin-top: 16px;">
+            <p class="contact__detail-label">CALENDAR</p>
+            <a href="#contact" class="contact__detail-value">View available slots →</a>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="form-wrapper" id="formWrapper">
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="name">Your name</label>
+              <input class="form-input" type="text" id="name" name="name" placeholder="Jane Smith" required>
+              <p class="form-error">Required</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Work email</label>
+              <input class="form-input" type="email" id="email" name="email" placeholder="jane@company.com" required>
+              <p class="form-error">Required</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="role">Company + role</label>
+              <input class="form-input" type="text" id="role" name="role" placeholder="Acme Co / Founder" required>
+              <p class="form-error">Required</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="revenue">Annual revenue range</label>
+              <select class="form-select" id="revenue" name="revenue">
+                <option value="" disabled selected>Select range</option>
+                <option value="under-5">Under $5M</option>
+                <option value="5-20">$5M – $20M</option>
+                <option value="20-50">$20M – $50M</option>
+                <option value="above-50">Above $50M</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="decision">What decision are you circling?</label>
+              <textarea class="form-textarea" id="decision" name="decision" placeholder="The decision I can't stop thinking about..." required></textarea>
+              <p class="form-error">Required</p>
+            </div>
+            <button type="submit" class="form-submit">Send the note →</button>
+          </form>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-line"></div>
+          <p class="form-success-text">Thank you. I'll reply within 48 hours — usually sooner.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer class="site-footer">
+  <div class="footer__inner">
+    <div>
+      <p class="footer__brand-name">Victoria Lane</p>
+      <p class="footer__brand-tagline">Independent strategy consultant</p>
+    </div>
+    <div class="footer__links">
+      <a href="#approach" class="footer__link">Approach</a>
+      <a href="#writing" class="footer__link">Writing</a>
+      <a href="#contact" class="footer__link">Contact</a>
+    </div>
+    <div class="footer__copy">
+      <p>&copy; 2025 Victoria Lane</p>
+      <p>New York / Lisbon</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  // ═══════════════════ STICKY NAV ═══════════════════
+  var nav = document.getElementById('nav');
+  var lastScrollY = 0;
+  var scrollThreshold = 50;
+
+  function onScroll() {
+    if (window.scrollY > scrollThreshold) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+    lastScrollY = window.scrollY;
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // ═══════════════════ MOBILE MENU ═══════════════════
+  var hamburger = document.getElementById('hamburger');
+  var overlay = document.getElementById('navOverlay');
+  var overlayClose = document.getElementById('overlayClose');
+  var overlayLinks = overlay.querySelectorAll('.nav__overlay-link');
+  var body = document.body;
+
+  function openMenu() {
+    overlay.classList.add('open');
+    hamburger.classList.add('active');
+    body.style.overflow = 'hidden';
+  }
+
+  function closeMenu() {
+    overlay.classList.remove('open');
+    hamburger.classList.remove('active');
+    body.style.overflow = '';
+  }
+
+  hamburger.addEventListener('click', function() {
+    if (overlay.classList.contains('open')) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
+  });
+
+  overlayClose.addEventListener('click', closeMenu);
+
+  for (var i = 0; i < overlayLinks.length; i++) {
+    overlayLinks[i].addEventListener('click', closeMenu);
+  }
+
+  // ═══════════════════ SCROLL REVEAL ═══════════════════
+  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!prefersReducedMotion) {
+    var revealElements = document.querySelectorAll('.reveal');
+    var observerOptions = { threshold: 0.15, rootMargin: '0px 0px -40px 0px' };
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    for (var j = 0; j < revealElements.length; j++) {
+      observer.observe(revealElements[j]);
+    }
+  } else {
+    var allReveal = document.querySelectorAll('.reveal');
+    for (var k = 0; k < allReveal.length; k++) {
+      allReveal[k].classList.add('visible');
+    }
+  }
+
+  // ═══════════════════ SMOOTH SCROLL FOR NAV LINKS ═══════════════════
+  var allNavLinks = document.querySelectorAll('a[href^="#"]');
+  for (var m = 0; m < allNavLinks.length; m++) {
+    allNavLinks[m].addEventListener('click', function(e) {
+      var href = this.getAttribute('href');
+      if (href === '#') return;
+      var target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        var navHeight = 72;
+        var top = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    });
+  }
+
+  // ═══════════════════ CUSTOM CURSOR FOR CASE STUDIES ═══════════════════
+  var caseCursor = document.getElementById('caseCursor');
+  var caseImages = document.querySelectorAll('[data-case-cursor]');
+  var isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+  if (!isTouchDevice && !prefersReducedMotion) {
+    for (var n = 0; n < caseImages.length; n++) {
+      caseImages[n].addEventListener('mouseenter', function() {
+        caseCursor.classList.add('visible');
+      });
+      caseImages[n].addEventListener('mouseleave', function() {
+        caseCursor.classList.remove('visible');
+      });
+      caseImages[n].addEventListener('mousemove', function(e) {
+        caseCursor.style.left = (e.clientX - 16) + 'px';
+        caseCursor.style.top = (e.clientY - 16) + 'px';
+      });
+    }
+  }
+
+  // ═══════════════════ CONTACT FORM ═══════════════════
+  var form = document.getElementById('contactForm');
+  var formWrapper = document.getElementById('formWrapper');
+  var formSuccess = document.getElementById('formSuccess');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    var valid = true;
+    var requiredFields = form.querySelectorAll('[required]');
+
+    // Clear previous errors
+    var allGroups = form.querySelectorAll('.form-group');
+    for (var p = 0; p < allGroups.length; p++) {
+      allGroups[p].classList.remove('has-error');
+      var lbl = allGroups[p].querySelector('.form-label');
+      if (lbl) lbl.classList.remove('error');
+    }
+
+    // Validate
+    for (var q = 0; q < requiredFields.length; q++) {
+      var field = requiredFields[q];
+      var group = field.closest('.form-group');
+      var label = group ? group.querySelector('.form-label') : null;
+
+      if (!field.value.trim()) {
+        valid = false;
+        if (group) group.classList.add('has-error');
+        if (label) label.classList.add('error');
+      }
+    }
+
+    if (!valid) return;
+
+    // Build mailto
+    var nameVal = document.getElementById('name').value.trim();
+    var emailVal = document.getElementById('email').value.trim();
+    var roleVal = document.getElementById('role').value.trim();
+    var revenueVal = document.getElementById('revenue');
+    var revenueText = revenueVal.options[revenueVal.selectedIndex] ? revenueVal.options[revenueVal.selectedIndex].text : 'Not specified';
+    var decisionVal = document.getElementById('decision').value.trim();
+
+    var subject = 'Inquiry from ' + nameVal;
+    var bodyText = 'Name: ' + nameVal + '\n';
+    bodyText += 'Email: ' + emailVal + '\n';
+    bodyText += 'Company / Role: ' + roleVal + '\n';
+    bodyText += 'Revenue Range: ' + revenueText + '\n\n';
+    bodyText += 'What decision are you circling?\n\n' + decisionVal;
+
+    var mailtoLink = 'mailto:victoria@victorialane.co?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
+
+    // Show success
+    formWrapper.classList.add('hidden');
+    setTimeout(function() {
+      formSuccess.classList.add('visible');
+    }, 300);
+
+    // Open mail client as fallback
+    window.location.href = mailtoLink;
+  });
+
+  // Clear error on input
+  var formInputs = form.querySelectorAll('.form-input, .form-textarea');
+  for (var r = 0; r < formInputs.length; r++) {
+    formInputs[r].addEventListener('input', function() {
+      var group = this.closest('.form-group');
+      if (group) group.classList.remove('has-error');
+      var label = group ? group.querySelector('.form-label') : null;
+      if (label) label.classList.remove('error');
+    });
+  }
+
+// Count animation
+document.querySelectorAll("[data-count]").forEach(counter=>{
+ const target=parseFloat(counter.dataset.count);
+ const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+   if(!e.isIntersecting)return;
+   let start=0;
+   const step=target/60;
+   function run(){
+    start+=step;
+    if(start<target){
+      counter.textContent=target%1?start.toFixed(1):Math.floor(start);
+      requestAnimationFrame(run);
+    } else {
+      counter.textContent=target%1?target.toFixed(1):target;
+    }
+   }
+   run();
+   obs.disconnect();
+  })
+ },{threshold:.5});
+ obs.observe(counter);
+});
+
+})();
+</script>
+</body>
+</html>
